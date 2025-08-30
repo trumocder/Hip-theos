@@ -517,7 +517,8 @@ ImGui::SetNextWindowPos(ImVec2(x, y), ImGuiCond_FirstUseEver);
         if (MenDeal == true)
         {
             ImGui::SetNextWindowSize(ImVec2(400, 240), ImGuiCond_Always); // Aumentar o tamanho da janela para acomodar as colunas
-            ImGui::Begin(ENCRYPT("                                  FFTH FFH4X"), &MenDeal, ImGuiWindowFlags_NoResize);
+            ImGui::Begin(ENCRYPT("                                  VuaHackgame
+            "), &MenDeal, ImGuiWindowFlags_NoResize);
             
             ImGui::Columns(2, "MainColumns", false); // Duas colunas
             ImGui::SetColumnWidth(0, 80.0f); // Largura da coluna da esquerda
