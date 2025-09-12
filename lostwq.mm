@@ -1,4 +1,3 @@
-
 #import "Esp/ImGuiDrawView.h"
 #import <Metal/Metal.h>
 #import <MetalKit/MetalKit.h>
@@ -96,17 +95,17 @@ bool antiban(void *instance) {
 - (void)toggleSpeedX2:(BOOL)enable {
     static dispatch_once_t onceToken;
     static vector<void*> results;
-    
+
     JRMemoryEngine *engine = new JRMemoryEngine(mach_task_self());
     AddrRange range = {0x100000000, 0x200000000};
-    
+
     if (enable) {
         dispatch_once(&onceToken, ^{
             uint64_t search = 4397530849764387586;
             engine->JRScanMemory(range, &search, JR_Search_Type_ULong);
             results = engine->getAllResults();
         });
-        
+
         uint64_t modify = 4366458311853765201;
         for(int i = 0; i < results.size(); i++) {
             engine->JRWriteMemory((unsigned long long)(results[i]), &modify, JR_Search_Type_ULong);
@@ -125,17 +124,17 @@ bool antiban(void *instance) {
 - (void)toggleNoRecoil:(BOOL)enable {
     static dispatch_once_t onceToken;
     static vector<void*> results;
-    
+
     JRMemoryEngine *engine = new JRMemoryEngine(mach_task_self());
     AddrRange range = {0x100000000, 0x160000000};
-    
+
     if (enable) {
         dispatch_once(&onceToken, ^{
             uint32_t search = 1016018816; // Original value to search for
             engine->JRScanMemory(range, &search, JR_Search_Type_UInt);
             results = engine->getAllResults();
         });
-        
+
         uint32_t modify = 180; // New value to write
         for(int i = 0; i < results.size(); i++) {
             engine->JRWriteMemory((unsigned long long)(results[i]), &modify, JR_Search_Type_UInt);
@@ -154,10 +153,10 @@ bool antiban(void *instance) {
 - (void)toggleWallGlow:(BOOL)enable {
     static dispatch_once_t onceToken;
     static vector<void*> results;
-    
+
     JRMemoryEngine *engine = new JRMemoryEngine(mach_task_self());
     AddrRange range = {0x100000000, 0x160000000};
-    
+
     if (enable) {
         dispatch_once(&onceToken, ^{
             float search = 1.22f;
@@ -165,7 +164,7 @@ bool antiban(void *instance) {
             results = engine->getAllResults();
         });
 
-        
+
         float modify = 965.0f;
         for(int i = 0; i < results.size(); i++) {
             engine->JRWriteMemory((unsigned long long)(results[i]), &modify, JR_Search_Type_Float);
@@ -186,17 +185,17 @@ bool antiban(void *instance) {
 - (void)toggleWallFly:(BOOL)enable {
     static dispatch_once_t onceToken;
     static vector<void*> results;
-    
+
     JRMemoryEngine *engine = new JRMemoryEngine(mach_task_self());
     AddrRange range = {0x100000000, 0x160000000};
-    
+
     if (enable) {
         dispatch_once(&onceToken, ^{
             float search = 1.5f;
             engine->JRScanMemory(range, &search, JR_Search_Type_Float);
             results = engine->getAllResults();
         });
-        
+
         float modify = 900.0f;
         for(int i = 0; i < results.size(); i++) {
             engine->JRWriteMemory((unsigned long long)(results[i]), &modify, JR_Search_Type_Float);
@@ -215,10 +214,10 @@ bool antiban(void *instance) {
 - (void)toggleWallHack:(BOOL)enable {
     static dispatch_once_t onceToken;
     static vector<void*> results;
-    
+
     JRMemoryEngine *engine = new JRMemoryEngine(mach_task_self());
     AddrRange range = {0x100000000, 0x160000000};
-    
+
     if (enable) {
         dispatch_once(&onceToken, ^{
             float search = 2;
@@ -233,7 +232,7 @@ bool antiban(void *instance) {
             engine->JRNearBySearch(0x20, &search4, JR_Search_Type_Float);
             results = engine->getAllResults();
         });
-        
+
         float modify = -99;
         float modify1 = -1;
         float modify2 = -999;
@@ -254,17 +253,17 @@ bool antiban(void *instance) {
 - (void)toggleScope:(BOOL)enable {
     static dispatch_once_t onceToken;
     static vector<void*> results;
-    
+
     JRMemoryEngine *engine = new JRMemoryEngine(mach_task_self());
     AddrRange range = {0x100000000, 0x160000000};
-    
+
     if (enable) {
         dispatch_once(&onceToken, ^{
             float search = 0.03f;
             engine->JRScanMemory(range, &search, JR_Search_Type_Float);
             results = engine->getAllResults();
         });
-        
+
         float modify = 10.0f;
         for(int i = 0; i < results.size(); i++) {
             engine->JRWriteMemory((unsigned long long)(results[i]), &modify, JR_Search_Type_Float);
@@ -409,7 +408,7 @@ style.ItemSpacing = ImVec2(6.0f, 2.0f);
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
+
     self.mtkView.device = self.device;
     self.mtkView.delegate = self;
     self.mtkView.clearColor = MTLClearColorMake(0, 0, 0, 0);
@@ -477,9 +476,9 @@ style.ItemSpacing = ImVec2(6.0f, 2.0f);
 
 
 
-    
+
     id<MTLCommandBuffer> commandBuffer = [self.commandQueue commandBuffer];
-        
+
     hideRecordTextfield.secureTextEntry = StreamerMode;
 
     if (MenDeal == true) 
@@ -506,20 +505,20 @@ style.ItemSpacing = ImVec2(6.0f, 2.0f);
         ImGuiStyle& style = ImGui::GetStyle();
         ImFont* font = ImGui::GetFont();
         font->Scale = 16.f / font->FontSize;
-        
+
         CGFloat x = (([UIApplication sharedApplication].windows[0].rootViewController.view.frame.size.width) - 340) / 2;
         CGFloat y = (([UIApplication sharedApplication].windows[0].rootViewController.view.frame.size.height) - 250) / 2;
 
 ImGui::SetNextWindowPos(ImVec2(x, y), ImGuiCond_FirstUseEver);
         ImGui::SetNextWindowSize(ImVec2(340, 250), ImGuiCond_FirstUseEver);
 
-        
+
         if (MenDeal == true)
         {
             ImGui::SetNextWindowSize(ImVec2(400, 240), ImGuiCond_Always); // Aumentar o tamanho da janela para acomodar as colunas
             ImGui::Begin(ENCRYPT("                                  VuaHackgame
             "), &MenDeal, ImGuiWindowFlags_NoResize);
-            
+
             ImGui::Columns(2, "MainColumns", false); // Duas colunas
             ImGui::SetColumnWidth(0, 80.0f); // Largura da coluna da esquerda
             ImGui::SetCursorPosY(ImGui::GetCursorPosY() + 5); // Espaço adicional
@@ -554,7 +553,7 @@ ImGui::SetNextWindowPos(ImVec2(x, y), ImGuiCond_FirstUseEver);
             if (selected_tab == 0) {
                 // Conteúdo da aba AIM
 
-                
+
                 ImGui::Checkbox("Ativar Aimbot", &Vars.Aimbot);
 
                 float textWidth = ImGui::CalcTextSize("Exibir FOV").x;
@@ -597,7 +596,7 @@ ImGui::Checkbox("Esconder Painel", &StreamerMode);
                 ImGui::Checkbox("ESP Esqueleto", &Vars.skeleton);
                 ImGui::Checkbox("ESP Vida", &Vars.Health);
 
-                
+
 
             } else if (selected_tab == 2) {
                 // Conteúdo da aba MISC
@@ -744,7 +743,7 @@ style.Colors[ImGuiCol_SliderGrabActive]      = white;
     break;
 }
 
-    
+
 }
 
                 if (ImGui::Button("Fix Login", ImVec2(95, 30))) {
@@ -782,21 +781,21 @@ else if (selected_tab == 3) {
             ImGui::Columns(1); // Resetar colunas
             ImGui::End();
         }
-        
+
         ImDrawList* draw_list = ImGui::GetBackgroundDrawList();
         get_players();
         aimbot();
         game_sdk->init();
-        
+
         if (Vars.AimFov > 0) {
             Vars.isAimFov = true;
             ImVec2 center = ImVec2(ImGui::GetIO().DisplaySize.x / 2, ImGui::GetIO().DisplaySize.y / 2);
-            
+
             if (Vars.fovaimglow) {
                 static float rainbowHue = 0.0f;
                 rainbowHue += ImGui::GetIO().DeltaTime * 0.8f;
                 if (rainbowHue > 1.0f) rainbowHue = 0.0f;
-                
+
                 drawcircleglow(
                     draw_list,
                     center,
@@ -854,5 +853,4 @@ void __attribute__((constructor)) initialize() {
     pthread_create(&hacks, NULL, hack_thread, NULL); 
 }
 @end
-
 
