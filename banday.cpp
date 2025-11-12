@@ -7,7 +7,7 @@ void* getRealAddr(uintptr_t offset) {
     return (void*)(offset);
 }
 
-#define BAN_ACC_PTR_OFFSET 0x0052AC48
+#define BAN_ACC_PTR_OFFSET 0X1027C9BB0
 
 // Biến toàn cục
 void* originalBanAcc = nullptr;
